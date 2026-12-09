@@ -8,7 +8,7 @@ public class AspireTests
     [Theory]
     [InlineData("start", "Start")]
     [InlineData("stop", "Stop")]
-    public void ButtonLabels_ForAnAction_ReturnsTheNewDashboardsPerResourceLabelFirst(string action, string verb)
+    public void ButtonLabels_WithAnAction_ReturnsThePerResourceLabelFirst(string action, string verb)
     {
         var labels = Aspire.ButtonLabels(action, "till-avalonia");
 
@@ -44,6 +44,14 @@ public class AspireTests
     public void TimeoutMessage_WhenAStopFindsTheResourceStillRunning_ShouldSuggestTheAppRestartedItself()
     {
         var message = Aspire.TimeoutMessage("app", "Finished|Exited", "app | Project | Running");
+
+        Assert.Contains("restarted itself", message);
+    }
+
+    [Fact]
+    public void TimeoutMessage_WhenAStopFindsANewDashboardCardStillRunning_SuggestsTheAppRestartedItself()
+    {
+        var message = Aspire.TimeoutMessage("app", "Finished|Exited", "Running | app | Project | Started 9m ago");
 
         Assert.Contains("restarted itself", message);
     }

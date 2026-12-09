@@ -11,12 +11,19 @@ public static class Aspire
     private const string StoppedState = "Finished|Exited";
 
     // The resource's row, in either dashboard: the new one (Aspire 17) lists cards, `.resource-row` named by
-    // `.resource-row-name`, matched exactly so `web` never finds `web-2`; the older one a grid of `[role=row]`.
+    // `.resource-row-name`, matched exactly so `web` never finds `web-2`; the older one a grid of `[role=row]`. The
+    // grid is searched only on a page with no cards, so a grid inside a new-dashboard panel is never taken for a row.
+    // A card's state word (Running, Finished, Waiting) is the tooltip of its state dot; the grid's is in its text.
     private const string FindRow = """
-        const findRow = resource =>
-            [...document.querySelectorAll('.resource-row')]
-                .find(r => r.querySelector('.resource-row-name')?.textContent.trim() === resource)
-            ?? [...document.querySelectorAll('[role=row]')].find(r => r.textContent.includes(resource));
+        const findRow = resource => {
+            const cards = [...document.querySelectorAll('.resource-row')];
+            return cards.length > 0
+                ? cards.find(r => r.querySelector('.resource-row-name')?.textContent.trim() === resource)
+                : [...document.querySelectorAll('[role=row]')].find(r => r.textContent.includes(resource));
+        };
+        const stateOf = row => row.classList.contains('resource-row')
+            ? row.querySelector('.resource-row-meta-state')?.getAttribute('data-tooltip') ?? ''
+            : row.textContent;
         """;
 
     // Presses the first label the row has; the dashboard renders rows after the page loads, so the caller polls this
@@ -32,29 +39,25 @@ public static class Aspire
         }
         """;
 
-    // The new dashboard shows no state word: a running card has a Stop button and a "Started" time, a stopped one a
-    // Start button. The older grid names the state in the row, matched by the pattern.
     private const string StateScript = $$"""
-        (resource, action, pattern) => {
+        (resource, pattern) => {
             {{FindRow}}
             const row = findRow(resource);
-            if (!row) return false;
-            if (!row.classList.contains('resource-row')) return new RegExp(pattern).test(row.textContent);
-            const has = label => !!row.querySelector(`[aria-label='${label}']`);
-            return action === 'start'
-                ? has(`Stop ${resource}`) && row.textContent.includes('Started')
-                : has(`Start ${resource}`);
+            return !!row && new RegExp(pattern).test(stateOf(row));
         }
         """;
 
-    // The row as the dashboard shows it, so a timeout can say what state the resource is stuck in.
+    // The row as the dashboard shows it, state word first on a card, so a timeout can say what state the resource is
+    // stuck in (TimeoutMessage reads Waiting and Running from it).
     private const string RowScript = $$"""
         (resource) => {
             {{FindRow}}
             const row = findRow(resource);
             if (!row) return '';
-            if (row.classList.contains('resource-row')) return row.innerText.split('\n').map(t => t.trim()).filter(t => t).join(' | ');
-            return [...row.querySelectorAll('[role=gridcell]')].map(c => c.innerText.trim()).filter(t => t).join(' | ');
+            const cells = row.classList.contains('resource-row')
+                ? [stateOf(row), ...row.innerText.split('\n')]
+                : [...row.querySelectorAll('[role=gridcell]')].map(c => c.innerText);
+            return cells.map(t => t.trim()).filter(t => t).join(' | ');
         }
         """;
 
@@ -76,13 +79,13 @@ public static class Aspire
         var state = action == "start" ? RunningState : StoppedState;
         try
         {
-            await page.WaitForFunctionAsync(StateScript, new WaitForFunctionOptions { Timeout = (int)StateTimeout.TotalMilliseconds }, resource, action, state);
+            await page.WaitForFunctionAsync(StateScript, new WaitForFunctionOptions { Timeout = (int)StateTimeout.TotalMilliseconds }, resource, state);
         }
         catch (WaitTaskTimeoutException)
         {
             throw new InvalidOperationException(TimeoutMessage(resource, state, await page.EvaluateFunctionAsync<string>(RowScript, resource)));
         }
-        Console.WriteLine($"{resource}: {state}");
+        Console.WriteLine($"{resource}: {(action == "start" ? "running" : "stopped")}");
     }
 
     /// <summary>
@@ -128,6 +131,6 @@ public static class Aspire
             }
             await Task.Delay(Cli.Poll);
         }
-        throw new InvalidOperationException($"could not press '{labels[0]}' for {resource}: {answer}");
+        throw new InvalidOperationException($"could not press '{string.Join("' or '", labels)}' for {resource}: {answer}");
     }
 }
