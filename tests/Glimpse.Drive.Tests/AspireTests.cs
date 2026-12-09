@@ -5,6 +5,16 @@ namespace Glimpse.Drive.Tests;
 
 public class AspireTests
 {
+    [Theory]
+    [InlineData("start", "Start")]
+    [InlineData("stop", "Stop")]
+    public void ButtonLabels_ForAnAction_ReturnsTheNewDashboardsPerResourceLabelFirst(string action, string verb)
+    {
+        var labels = Aspire.ButtonLabels(action, "till-avalonia");
+
+        Assert.Equal([$"{verb} till-avalonia", $"{verb} resource"], labels);
+    }
+
     [Fact]
     public void TimeoutMessage_WithAWaitingResource_ShouldPointAtItsDependencies()
     {
