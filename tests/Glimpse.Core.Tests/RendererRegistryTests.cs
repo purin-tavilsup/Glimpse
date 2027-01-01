@@ -22,7 +22,7 @@ public class RendererRegistryTests
     }
 
     [Fact]
-    public void Resolve_WithMermaidSource_PassesOnlyOptionsThatMermaidCli11And12BothHave()
+    public void Resolve_WithMermaidSource_ScalesInsteadOfSettingAWidth()
     {
         var spec = registry.Resolve(null, "diagram.mmd");
 
