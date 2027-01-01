@@ -131,7 +131,7 @@ if ($Uninstall) {
 }
 
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
-    Write-Error 'dotnet not found — install the .NET 10 SDK first.'
+    Write-Error 'dotnet not found — install the .NET 11 SDK first.'
 }
 
 New-Item -ItemType Directory -Force -Path $skills | Out-Null

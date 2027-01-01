@@ -14,10 +14,10 @@ done
 bin_dir="$(cd -P "$(dirname "$src")" && pwd)"
 repo="$(cd "$bin_dir/../.." && pwd)"   # plugin/bin -> plugin -> repo
 project="$repo/tools/Glimpse.Capture/Glimpse.Capture.csproj"
-dll="$repo/tools/Glimpse.Capture/bin/Debug/net10.0/Glimpse.Capture.dll"
+dll="$repo/tools/Glimpse.Capture/bin/Debug/net11.0/Glimpse.Capture.dll"
 
 if ! command -v dotnet >/dev/null 2>&1; then
-    echo "glimpse: needs the .NET 10 SDK (dotnet on PATH): https://dot.net" >&2
+    echo "glimpse: needs the .NET 11 SDK (dotnet on PATH): https://dot.net" >&2
     exit 127
 fi
 

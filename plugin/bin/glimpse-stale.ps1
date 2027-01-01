@@ -4,7 +4,7 @@ param([Parameter(Mandatory)][string]$Repo)
 
 $capture = Join-Path $Repo 'tools/Glimpse.Capture'
 $stamp = Join-Path $capture 'obj/glimpse-wrapper.stamp'
-$dll = Join-Path $capture 'bin/Debug/net10.0/Glimpse.Capture.dll'
+$dll = Join-Path $capture 'bin/Debug/net11.0/Glimpse.Capture.dll'
 if (-not (Test-Path $stamp) -or -not (Test-Path $dll)) { exit 1 }
 
 $built = (Get-Item $stamp).LastWriteTimeUtc

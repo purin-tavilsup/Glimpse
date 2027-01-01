@@ -15,10 +15,10 @@ bin_dir="$(cd -P "$(dirname "$src")" && pwd)"
 repo="$(cd "$bin_dir/../.." && pwd)"   # drive-plugin/bin -> drive-plugin -> repo
 drive="$repo/tools/Glimpse.Drive"
 project="$drive/Glimpse.Drive.csproj"
-dll="$drive/bin/Debug/net10.0/Glimpse.Drive.dll"
+dll="$drive/bin/Debug/net11.0/Glimpse.Drive.dll"
 
 if ! command -v dotnet >/dev/null 2>&1; then
-    echo "glimpse-drive: needs the .NET 10 SDK (dotnet on PATH): https://dot.net" >&2
+    echo "glimpse-drive: needs the .NET 11 SDK (dotnet on PATH): https://dot.net" >&2
     exit 127
 fi
 

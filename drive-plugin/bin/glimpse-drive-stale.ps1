@@ -4,7 +4,7 @@ param([Parameter(Mandatory)][string]$Repo)
 
 $drive = Join-Path $Repo 'tools/Glimpse.Drive'
 $stamp = Join-Path $drive 'obj/glimpse-drive-wrapper.stamp'
-$dll = Join-Path $drive 'bin/Debug/net10.0/Glimpse.Drive.dll'
+$dll = Join-Path $drive 'bin/Debug/net11.0/Glimpse.Drive.dll'
 if (-not (Test-Path $stamp) -or -not (Test-Path $dll)) { exit 1 }
 
 $built = (Get-Item $stamp).LastWriteTimeUtc
