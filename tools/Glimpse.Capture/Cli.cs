@@ -21,7 +21,7 @@ public static class Cli
           --renderer <name>     mermaid | graphviz | d2 | web | app (default: from the file extension)
           --name <name>         snapshot name (default: from the source file or window)
           --out <dir>           output folder (default: the project's glimpse folder)
-          --size <W>x<H>        render size (default: 1280x800)
+          --size <W>x<H>        web page size (default: 1280x800)
           --theme light|dark    theme (default: light)
           --window <name>       app window owner to capture; --title narrows it by title
           --window-id <id>      exact window id from --list-windows

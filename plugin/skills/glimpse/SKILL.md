@@ -9,7 +9,7 @@ Render an artifact to a PNG, Read the PNG, judge it, improve the source, repeat.
 
 ## The loop
 
-1. **Render:** `glimpse <source> [--renderer NAME] [--name NAME] [--theme dark] [--size WxH]`
+1. **Render:** `glimpse <source> [--renderer NAME] [--name NAME] [--theme dark] [--size WxH]` (`--size` is for web pages only; a wide Mermaid chart is shrunk to fit, so draw it `TD`)
    - Renderer is inferred from extension (`.mmd`→mermaid, `.dot`/`.gv`→graphviz, `.d2`→d2, `.html`→web).
    - Add `--no-manifest` when rendering into a directory you want kept clean (e.g. `--out docs/diagrams`) — it skips writing `manifest.json` there.
 

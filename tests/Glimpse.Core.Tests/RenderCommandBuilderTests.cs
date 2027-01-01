@@ -13,12 +13,12 @@ public class RenderCommandBuilderTests
     public void Build_ForMermaid_ShouldSubstituteSourceOutWidthAndTheme()
     {
         var spec = new RendererSpec("mermaid", "mmdc",
-            ["-i", "{source}", "-o", "{out}", "-t", "{theme}", "-w", "{width}"], [".mmd"]);
+            ["-i", "{source}", "-o", "{out}", "-t", "{theme}", "--example-width", "{width}"], [".mmd"]);
 
         var command = RenderCommandBuilder.Build(spec, Request(SnapshotTheme.Dark), "/usr/bin/mmdc");
 
         Assert.Equal("/usr/bin/mmdc", command.Executable);
-        Assert.Equal(new[] { "-i", "in.mmd", "-o", "/out/diagram.png", "-t", "dark", "-w", "1280" }, command.Args);
+        Assert.Equal(new[] { "-i", "in.mmd", "-o", "/out/diagram.png", "-t", "dark", "--example-width", "1280" }, command.Args);
     }
 
     [Fact]

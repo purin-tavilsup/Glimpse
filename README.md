@@ -115,7 +115,7 @@ Manifest: /…/.claude/tmp/ui-snapshots/glimpse/manifest.json
 | `--name <name>` | Stable output name (re-renders overwrite — no accumulation) |
 | `--out <dir>` | Output directory (default: per-repo `.claude/tmp/ui-snapshots/glimpse/`) |
 | `--theme light\|dark` | Theme passed to renderers that support it |
-| `--size WxH` | Render dimensions, e.g. `1280x800` |
+| `--size WxH` | Web page dimensions, e.g. `1280x800`. It doesn't change diagrams; a Mermaid chart wider than about 780 px is shrunk to fit, so draw a long one top down |
 | `--window <app>` | Capture the frontmost window whose app name contains this (implies `app`) |
 | `--title <text>` | With `--window`, also require the window title to contain this |
 | `--window-id <n>` | Exact window to capture (CGWindowID on macOS, HWND on Windows); needs `--renderer app` |
