@@ -10,7 +10,7 @@
     <PackageReference Include="xunit.runner.visualstudio" />
   </ItemGroup>
 
-  <!-- Binds to the tool's net10.0 build, so these run on every OS. -->
+  <!-- Binds to the tool's net11.0 build, so these run on every OS. -->
   <ItemGroup>
     <ProjectReference Include="..\..\tools\Glimpse.Drive\Glimpse.Drive.csproj" />
   </ItemGroup>

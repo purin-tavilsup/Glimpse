@@ -14,7 +14,7 @@ The judgment stays human (or agent); Glimpse just makes every turn fast, stable,
 
 ## Install
 
-Requires the **.NET 10 SDK** on Windows or macOS, plus the tool for whichever renderer you use (see
+Requires the **.NET 11 SDK** on Windows or macOS, plus the tool for whichever renderer you use (see
 [Platforms](#platforms)).
 
 **As a Claude Code plugin** (the CLI plus the `glimpse` and `diagram-design` skills):

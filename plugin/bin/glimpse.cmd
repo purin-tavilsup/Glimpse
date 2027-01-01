@@ -23,7 +23,7 @@ if "%~1"=="--check-sidecar" (
 if not defined REPO for %%I in ("%BIN%..\..") do set "REPO=%%~fI"
 
 set "PROJECT=%REPO%\tools\Glimpse.Capture\Glimpse.Capture.csproj"
-set "DLL=%REPO%\tools\Glimpse.Capture\bin\Debug\net10.0\Glimpse.Capture.dll"
+set "DLL=%REPO%\tools\Glimpse.Capture\bin\Debug\net11.0\Glimpse.Capture.dll"
 if not exist "%PROJECT%" goto run_release
 
 rem glimpse-stale.ps1 decides whether to rebuild; the stamp it reads marks a finished build.
@@ -42,7 +42,7 @@ rem --yes skips dnx's download prompt, which would hang a non-interactive caller
 :run_release
 set /p VERSION=<"%BIN%glimpse.version"
 where dotnet >nul 2>&1 || (
-    echo glimpse: needs the .NET 10 SDK ^(dotnet on PATH^): https://dot.net 1>&2
+    echo glimpse: needs the .NET 11 SDK ^(dotnet on PATH^): https://dot.net 1>&2
     exit /b 127
 )
 dotnet dnx "Glimpse.Capture@%VERSION%" --yes -- %*

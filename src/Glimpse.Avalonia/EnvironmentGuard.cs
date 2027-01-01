@@ -5,7 +5,7 @@ namespace Glimpse.Avalonia;
 /// <summary>Fails fast when the host's .NET or Avalonia version is incompatible.</summary>
 public static class EnvironmentGuard
 {
-    public const int RequiredRuntimeMajor = 10;
+    public const int RequiredRuntimeMajor = 11;
     public const int RequiredAvaloniaMajor = 11;
     public const int RequiredAvaloniaMinor = 3;
 

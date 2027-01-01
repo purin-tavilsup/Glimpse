@@ -23,9 +23,9 @@ if "%~1"=="--check-sidecar" (
 if not defined REPO for %%I in ("%BIN%..\..") do set "REPO=%%~fI"
 
 set "PROJECT=%REPO%\tools\Glimpse.Drive\Glimpse.Drive.csproj"
-set "DLL=%REPO%\tools\Glimpse.Drive\bin\Debug\net10.0\Glimpse.Drive.dll"
+set "DLL=%REPO%\tools\Glimpse.Drive\bin\Debug\net11.0\Glimpse.Drive.dll"
 where dotnet >nul 2>&1 || (
-    echo glimpse-drive: needs the .NET 10 SDK ^(dotnet on PATH^): https://dot.net 1>&2
+    echo glimpse-drive: needs the .NET 11 SDK ^(dotnet on PATH^): https://dot.net 1>&2
     exit /b 127
 )
 if not exist "%PROJECT%" goto run_release

@@ -22,7 +22,7 @@ if [ "${1:-}" = "--uninstall" ]; then
     exit 0
 fi
 
-command -v dotnet >/dev/null 2>&1 || { echo "dotnet not found — install the .NET 10 SDK first." >&2; exit 1; }
+command -v dotnet >/dev/null 2>&1 || { echo "dotnet not found — install the .NET 11 SDK first." >&2; exit 1; }
 
 mkdir -p "$HOME/.claude/skills"
 for entry in "${plugins[@]}"; do
