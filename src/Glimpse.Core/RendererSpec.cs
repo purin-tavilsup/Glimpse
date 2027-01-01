@@ -15,8 +15,10 @@ public static class BuiltInRenderers
 {
     public static IReadOnlyList<RendererSpec> All { get; } =
     [
+        // mermaid-cli 12 replaced -w with --size, which squeezes a tall chart until it can't be read.
+        // -s works in 11 and 12, and keeps every shape at twice its natural size.
         new("mermaid", "mmdc",
-            ["-i", "{source}", "-o", "{out}", "-t", "{theme}", "-w", "{width}"],
+            ["-i", "{source}", "-o", "{out}", "-t", "{theme}", "-s", "2"],
             [".mmd", ".mermaid"]),
 
         new("graphviz", "dot",

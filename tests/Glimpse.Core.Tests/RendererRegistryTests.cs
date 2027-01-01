@@ -22,6 +22,14 @@ public class RendererRegistryTests
     }
 
     [Fact]
+    public void Resolve_WithMermaidSource_PassesOnlyOptionsThatMermaidCli11And12BothHave()
+    {
+        var spec = registry.Resolve(null, "diagram.mmd");
+
+        Assert.Equal(new[] { "-i", "{source}", "-o", "{out}", "-t", "{theme}", "-s", "2" }, spec.Args);
+    }
+
+    [Fact]
     public void Resolve_WithExplicitName_ShouldOverrideExtension()
     {
         var spec = registry.Resolve("graphviz", "diagram.mmd");
